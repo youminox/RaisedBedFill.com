@@ -10,7 +10,26 @@ import AdBanner from "@/components/AdBanner";
 import { JsonLd } from "@/components/Breadcrumbs";
 
 export default function HomePage() {
-  const articles = getAllArticlesMeta().slice(0, 12);
+  const allMeta = getAllArticlesMeta();
+  const transactionalPool = allMeta.filter((a) => a.type === "transactional" && a.imagePath);
+  const featuredTransactional: typeof transactionalPool = [];
+  const seenClusters = new Set<string>();
+
+  for (const art of transactionalPool) {
+    if (!seenClusters.has(art.cluster)) {
+      seenClusters.add(art.cluster);
+      featuredTransactional.push(art);
+    }
+    if (featuredTransactional.length >= 7) break;
+  }
+  for (const art of transactionalPool) {
+    if (featuredTransactional.length >= 9) break;
+    if (!featuredTransactional.some((x) => x.slug === art.slug)) {
+      featuredTransactional.push(art);
+    }
+  }
+
+  const articles = allMeta.filter((a) => a.type === "informational").slice(0, 9);
 
   const webAppLd = {
     "@context": "https://schema.org",
@@ -82,9 +101,71 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wrap my-6">
-        <AdBanner className="min-h-[90px]" />
+      <div className="wrap my-4">
+        <AdBanner />
       </div>
+
+      {/* FEATURED TRANSACTIONAL REVIEWS WITH PHOTOS */}
+      {featuredTransactional.length > 0 && (
+        <section className="bg-white py-14">
+          <div className="wrap">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+              <div>
+                <span className="eyebrow">Tested &amp; Compared</span>
+                <h2 className="mt-1 font-display text-3xl font-extrabold text-[#112119]">
+                  Featured Raised Bed &amp; Gear Reviews
+                </h2>
+                <p className="mt-1 text-sm text-[#52635a]">
+                  Side-by-side comparisons of metal &amp; cedar beds, soil blends, drip kits, netting, and soil-moving carts.
+                </p>
+              </div>
+              <Link href="/guides/" className="text-sm font-bold text-[#1d6b42] hover:underline">
+                View All 1,200 Reviews →
+              </Link>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredTransactional.map((art) => (
+                <Link
+                  key={art.slug}
+                  href={`/${art.slug}/`}
+                  data-reveal
+                  className="spot group flex flex-col overflow-hidden rounded-3xl border border-[#dbe5dc] bg-white shadow-xs transition hover:border-[#1d6b42] hover:shadow-md"
+                >
+                  {art.imagePath && (
+                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#eef5ef]">
+                      <img
+                        src={art.imagePath}
+                        alt={art.title}
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#b85327]">
+                        {CLUSTERS[art.cluster]?.shortName || art.cluster} · Buyer&apos;s Guide
+                      </span>
+                      <h3 className="mt-1.5 font-display text-lg font-extrabold leading-snug text-[#112119] group-hover:text-[#1d6b42]">
+                        {art.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#52635a]">
+                        {art.metaDescription}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center text-xs font-bold text-[#145232]">
+                      Read Review &amp; Compare →
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* LAYERED FILLING STORY */}
       <section className="bg-[#f7f5ef] py-16">

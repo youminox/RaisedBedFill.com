@@ -38,7 +38,7 @@ export default function AdBanner({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-[#dbe5dc]/70 bg-[#f7f5ef]/70 text-center ${className}`}
+      className={`overflow-hidden text-center ${className}`}
       aria-label="Advertisement"
     >
       <ins

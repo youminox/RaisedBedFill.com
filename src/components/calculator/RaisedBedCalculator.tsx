@@ -369,7 +369,7 @@ export default function RaisedBedCalculator() {
                 type="number"
                 min={1}
                 max={60}
-                step={0.25}
+                step={0.01}
                 value={bagPrice}
                 onChange={(e) => setBagPrice(Number(e.target.value) || 0)}
                 className="w-full rounded-xl border border-[#dbe5dc] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#112119]"
