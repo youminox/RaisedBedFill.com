@@ -4,7 +4,7 @@ export const ADSENSE_CLIENT = "ca-pub-1070738569472471";
 export const GSC_VERIFICATION = "google07464c8c60a81e7a";
 
 export const OWNER_INFO = {
-  name: "CARLOS LINGAN BORJA",
+  name: "CARLOS EDEN LINGAN BORJA",
   location: "Lima, Peru",
   email: "info@charlielingan.com",
 };

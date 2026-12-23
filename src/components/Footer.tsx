@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CLUSTERS, OWNER_INFO, SITE_NAME } from "@/lib/site";
+import { CLUSTERS, SITE_NAME } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -13,8 +13,15 @@ export default function Footer() {
             <p className="mt-3 text-xs leading-relaxed text-white/70">
               US-focused raised garden bed soil volume calculator, bagged vs. bulk delivery cost planner, and independent gear reviews.
             </p>
-            <p className="mt-3 text-[11px] text-white/55">
-              Operated by {OWNER_INFO.name} ({OWNER_INFO.location}) · {OWNER_INFO.email}
+            <p className="mt-3 text-xs leading-relaxed text-white/80">
+              This website is owned by{" "}
+              <Link
+                href="/carlos-eden-lingan-borja/"
+                className="font-semibold text-[#7cc643] underline decoration-[#7cc643]/60 underline-offset-2 transition-colors hover:text-white"
+              >
+                CARLOS EDEN LINGAN BORJA
+              </Link>
+              .
             </p>
           </div>
 
@@ -89,7 +96,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-[11px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {SITE_NAME} — {OWNER_INFO.name}. All rights reserved.
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
           <p>
             As an Amazon Associate, {SITE_NAME} earns from qualifying purchases.
