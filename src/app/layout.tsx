@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import RaisedBedFillChatWidget from "@/components/RaisedBedFillChatWidget";
 import { JsonLd } from "@/components/Breadcrumbs";
+import AmazonClickTracker from "./AmazonClickTracker";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -95,6 +96,7 @@ export default function RootLayout({
         <Footer />
         <RaisedBedFillChatWidget />
         <SmoothScroll />
+              <AmazonClickTracker />
       </body>
     </html>
   );
